@@ -45,12 +45,88 @@ local function VisitKey(mapID, areaKey)
 	return areaKey and (mapID .. "/" .. areaKey) or tostring(mapID)
 end
 
+-- Classic exploration achievements, keyed by the zone's Spoken mapID.
+-- Epoch's 3.3.5 client exposes the discovered subzones as achievement criteria
+-- (type 43), even though it has none of the modern map-exploration APIs below.
+local ACHIEVEMENTS = {
+	[1416] = 760, -- Alterac Mountains
+	[1417] = 761, -- Arathi Highlands
+	[1418] = 765, -- Badlands
+	[1419] = 766, -- Blasted Lands
+	[1420] = 768, -- Tirisfal Glades
+	[1421] = 769, -- Silverpine Forest
+	[1422] = 770, -- Western Plaguelands
+	[1423] = 771, -- Eastern Plaguelands
+	[1424] = 772, -- Hillsbrad Foothills
+	[1425] = 773, -- The Hinterlands
+	[1426] = 627, -- Dun Morogh
+	[1427] = 774, -- Searing Gorge
+	[1428] = 775, -- Burning Steppes
+	[1429] = 776, -- Elwynn Forest
+	[1430] = 777, -- Deadwind Pass
+	[1431] = 778, -- Duskwood
+	[1432] = 779, -- Loch Modan
+	[1433] = 780, -- Redridge Mountains
+	[1434] = 781, -- Stranglethorn Vale
+	[1435] = 782, -- Swamp of Sorrows
+	[1436] = 802, -- Westfall
+	[1437] = 841, -- Wetlands
+	[1438] = 842, -- Teldrassil
+	[1439] = 844, -- Darkshore
+	[1440] = 845, -- Ashenvale
+	[1441] = 846, -- Thousand Needles
+	[1442] = 847, -- Stonetalon Mountains
+	[1443] = 848, -- Desolace
+	[1444] = 849, -- Feralas
+	[1445] = 850, -- Dustwallow Marsh
+	[1446] = 851, -- Tanaris
+	[1447] = 852, -- Azshara
+	[1448] = 853, -- Felwood
+	[1449] = 854, -- Un'Goro Crater
+	[1450] = 855, -- Moonglade
+	[1451] = 856, -- Silithus
+	[1452] = 857, -- Winterspring
+}
+
+--- Add completed achievement criteria to the same found-area result as map exploration.
+local function ScanAchievement(mapID, result)
+	local achievementID = ACHIEVEMENTS[mapID]
+	if not achievementID or not GetAchievementNumCriteria or not GetAchievementCriteriaInfo then
+		return
+	end
+
+	local subzones = SpokenZones.Subzones and SpokenZones.Subzones[mapID]
+	if not subzones then
+		return
+	end
+
+	local count = GetAchievementNumCriteria(achievementID) or 0
+	for i = 1, count do
+		local name, criteriaType, done = GetAchievementCriteriaInfo(achievementID, i)
+		if criteriaType == 43 and done and type(name) == "string" then
+			local key = SpokenZones:ResolveAreaKey(name)
+			-- Ignore Epoch-only criteria and anything not represented in Spoken's corpus.
+			if key and subzones[key] then
+				result.keys[key] = true
+				result.zone = true
+				result.why.zone = result.why.zone or ("achievement: " .. name)
+				exploredNames[name] = exploredNames[name] or mapID
+			end
+		end
+	end
+end
+
 --- The explored areas on the map `mapID`, read off its overlays.
 local function Scan(mapID)
 	local result = { zone = false, keys = {}, why = {} }
 	explored[mapID] = result
+
+	-- Achievement data is available on Epoch's 3.3.5 client; scan it before
+	-- the modern map API guard so it also works when C_MapExplorationInfo is absent.
+	ScanAchievement(mapID, result)
+
 	local info = C_MapExplorationInfo
-	if not (info and info.GetExploredMapTextures and info.GetExploredAreaIDsAtPosition and C_Map.GetMapArtLayers) then
+	if not (info and info.GetExploredMapTextures and info.GetExploredAreaIDsAtPosition and C_Map and C_Map.GetMapArtLayers) then
 		return result
 	end
 	local ok, overlays = pcall(info.GetExploredMapTextures, mapID)

@@ -22,6 +22,47 @@
 local ADDON_NAME = "Spoken_Readables"
 local SpokenBooks = _G.SpokenBooks
 
+local WELL_READ_ACHIEVEMENT = 1244
+local WELL_READ_CRITERIA_TYPE = 68
+
+--- Import books already completed in the Well Read achievement.
+--- Only exact, unique title matches in Spoken's corpus are imported; other books
+--- in the achievement or in other voice packs are deliberately left alone.
+local function ImportWellRead()
+	if not (GetAchievementNumCriteria and GetAchievementCriteriaInfo) then
+		return
+	end
+
+	local data = SpokenBooks:Data()
+	if not (data and type(data.books) == "table") then
+		return
+	end
+
+	local booksByTitle = {}
+	for bookId, book in pairs(data.books) do
+		if type(book.title) == "string" then
+			local title = string.lower(book.title)
+			-- A duplicate title is ambiguous: do not guess which book it means.
+			if booksByTitle[title] then
+				booksByTitle[title] = false
+			elseif booksByTitle[title] == nil then
+				booksByTitle[title] = bookId
+			end
+		end
+	end
+
+	local count = GetAchievementNumCriteria(WELL_READ_ACHIEVEMENT) or 0
+	for i = 1, count do
+		local title, criteriaType, completed = GetAchievementCriteriaInfo(WELL_READ_ACHIEVEMENT, i)
+		if criteriaType == WELL_READ_CRITERIA_TYPE and completed == true and type(title) == "string" then
+			local bookId = booksByTitle[string.lower(title)]
+			if bookId then
+				SpokenBooks:MarkBookFound(bookId)
+			end
+		end
+	end
+end
+
 local frame = CreateFrame("Frame")
 SpokenBooks.eventFrame = frame
 
@@ -30,6 +71,7 @@ frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 frame:RegisterEvent("ITEM_TEXT_BEGIN")
 frame:RegisterEvent("ITEM_TEXT_READY")
 frame:RegisterEvent("ITEM_TEXT_CLOSED")
+frame:RegisterEvent("ACHIEVEMENT_EARNED")
 
 --- A page became available. The addon's whole in-game entry point.
 function SpokenBooks:OnTextReady()
@@ -143,6 +185,8 @@ frame:SetScript("OnEvent", function(_, event, arg1)
 		end
 	elseif name == "ITEM_TEXT_CLOSED" then
 		SpokenBooks:OnTextClosed()
+	elseif name == "ACHIEVEMENT_EARNED" then
+		if payload == WELL_READ_ACHIEVEMENT then ImportWellRead() end
 	elseif name == "ADDON_LOADED" then
 		-- Every addon's load fires this; only this addon's own restores SpokenBooksSettings.
 		if payload == ADDON_NAME then
@@ -151,6 +195,7 @@ frame:SetScript("OnEvent", function(_, event, arg1)
 		end
 	elseif name == "PLAYER_ENTERING_WORLD" then
 		SpokenBooks:SetupSource()
+		ImportWellRead()
 		-- Both guarded, and for the same reason: UI/PlayButton.lua and UI/Options.lua are
 		-- the two files this addon reads books without. The .toc loads them, so a guard here
 		-- is not about the shipped addon -- it is what keeps narration working when one of
