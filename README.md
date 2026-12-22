@@ -5,9 +5,9 @@ THIS FORK IS 3.3.5 READABLES AND PLACES ADDONS FIX
 
 ## Download
 
-**[Download Spoken 3.5.1.1 for WotLK 3.3.5a](https://github.com/PatchFoundry335/spoken-wow/releases/download/wotlk-v3.5.1.1/Spoken-v3.5.1.1-WotLK-3.3.5a.zip)**
+**[Download Spoken for WotLK 3.3.5a](https://github.com/journeym/spoken-wow/releases/)**
 
-[View release notes](https://github.com/PatchFoundry335/spoken-wow/releases/tag/wotlk-v3.5.1.1)
+[View release notes](https://github.com/journeym/spoken-wow/releases/)
 
 Use the release ZIP for installation, **not** GitHub's automatically generated source-code ZIP. The repository contains development tools and files for multiple WoW clients.
 
