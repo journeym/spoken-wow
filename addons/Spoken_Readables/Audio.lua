@@ -115,13 +115,34 @@ end
 --- Every installed pack this version can read, newest format first.
 function SpokenBooks:GetAudioPacks()
 	local packs = {}
-	for name, pack in pairs(_G.SpokenBooksAudioPacks or {}) do
-		if type(pack) == "table" and pack.version == PACK_FORMAT and type(pack.pages) == "table" then
-			pack.addon = pack.addon or name
-			table.insert(packs, pack)
+	local seen = {}
+
+	local function Collect(registry)
+		if type(registry) ~= "table" then
+			return
+		end
+
+		for name, pack in pairs(registry) do
+			if not seen[name]
+				and type(pack) == "table"
+				and pack.version == PACK_FORMAT
+				and type(pack.pages) == "table" then
+
+				seen[name] = true
+				pack.addon = pack.addon or name
+				table.insert(packs, pack)
+			end
 		end
 	end
-	table.sort(packs, function(a, b) return (a.addon or "") < (b.addon or "") end)
+
+	-- Current registry, followed by the previous name.
+	Collect(_G.SpokenBooksAudioPacks)
+	Collect(_G.SpokenReadablesAudioPacks)
+
+	table.sort(packs, function(a, b)
+		return (a.addon or "") < (b.addon or "")
+	end)
+
 	return packs
 end
 

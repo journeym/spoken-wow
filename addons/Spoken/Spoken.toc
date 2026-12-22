@@ -1,26 +1,21 @@
-## Interface: 100007, 16001
+## Interface: 30300
 ## Title: Spoken
-## Notes: The voice player every Spoken addon speaks through: one queue, one window, one minimap button.
-## Notes-deDE: Der Voice-Player, über den jedes Spoken-Addon spricht, eine Warteschlange, ein Fenster, ein Minimap-Button.
-## Notes-esES: El reproductor de voz a través del cual habla cada addon Spoken, una cola, una ventana, un botón del minimapa.
-## Notes-esMX: El reproductor de voz a través del cual habla cada addon Spoken, una cola, una ventana, un botón del minimapa.
-## Notes-frFR: Le lecteur vocal par lequel chaque addon Spoken parle, une file, une fenêtre, un bouton de minicarte.
-## Notes-ptBR: O reprodutor de voz através do qual cada addon Spoken fala, uma fila, uma janela, um botão do minimapa.
-## Notes-ruRU: Голосовой проигрыватель, через который говорят все аддоны Spoken, одна очередь, одно окно, одна кнопка у миникарты.
-## Notes-koKR: 모든 Spoken 애드온이 말하는 음성 플레이어, 하나의 대기열, 하나의 창, 하나의 미니맵 버튼.
-## Notes-zhCN: 所有 Spoken 插件共用的语音播放器，一个队列、一个窗口、一个小地图按钮。
-## Notes-zhTW: 所有 Spoken 插件共用的語音播放器，一個佇列、一個視窗、一個小地圖按鈕。
+## Notes: The voice player every Spoken addon speaks through, for the 3.3.5 client.
+## Notes-deDE: Der Voice-Player, über den jedes Spoken-Addon spricht, für 3.3.5-Server.
+## Notes-esES: El reproductor de voz a través del cual habla cada addon Spoken, para servidores 3.3.5.
+## Notes-esMX: El reproductor de voz a través del cual habla cada addon Spoken, para servidores 3.3.5.
+## Notes-frFR: Le lecteur vocal par lequel chaque addon Spoken parle, pour les serveurs 3.3.5.
+## Notes-ptBR: O reprodutor de voz através do qual cada addon Spoken fala, para servidores 3.3.5.
+## Notes-ruRU: Голосовой проигрыватель, через который говорят все аддоны Spoken, для серверов 3.3.5.
+## Notes-koKR: 모든 Spoken 애드온이 말하는 음성 플레이어, 3.3.5 서버용.
+## Notes-zhCN: 所有 Spoken 插件共用的语音播放器，适用于 3.3.5 服务器。
+## Notes-zhTW: 所有 Spoken 插件共用的語音播放器，適用於 3.3.5 伺服器。
 ## Version: 3.5.1
-## IconTexture: Interface\AddOns\Spoken\icon.tga
 ## SavedVariables: SpokenSettings
-## OptionalDeps: DialogueUI
-# DialogueUI, when installed, loads first so the DialogueUI window can read its art and size: UI/DialogueUITheme.lua.
-## Group: Spoken
 ## X-Part-Of: Spoken
 ## X-Spoken-Player: 1
 
-embeds.xml
+3.3.5\embeds.xml
 addon.xml
 Transcript.xml
-Contribute.xml
 Compendium.xml

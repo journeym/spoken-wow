@@ -227,8 +227,9 @@ function SpokenZones:GetAudioPacks(lang)
 			end
 		end
 	end
-	Collect(_G.SpokenZonesAudioPacks)
-	Collect(_G.ZoneLoreAudioPacks)
+Collect(_G.SpokenZonesAudioPacks)
+Collect(_G.SpokenPlacesAudioPacks)
+Collect(_G.ZoneLoreAudioPacks)
 
 	if not found and type(_G.ZoneLoreAudioData) == "table" and _G.ZoneLoreAudioData.version == PACK_FORMAT then
 		-- A pack predating the registry. It only knew the one folder name.
