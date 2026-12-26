@@ -1,4 +1,5 @@
 THIS FORK IS 3.3.5 READABLES AND PLACES ADDONS FIX 
+ADDON IS INCOMPATIBLE WITH CLASSICAPI ADDON https://gitlab.com/tsoukie-3.3.5/classicapi
 # Spoken 3.5.1.1 — WotLK 3.3.5a Compatibility Port
 
 > **Unofficial compatibility port** of [Spoken by rusty-key](https://github.com/rusty-key/spoken-wow) for the original World of Warcraft: Wrath of the Lich King **3.3.5a (build 12340)** client.
